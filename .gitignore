@@ -1,0 +1,13 @@
+# Dependencies and build output
+node_modules
+dist
+.vercel
+
+# Secrets: never upload settings files with passwords or keys
+.env
+.env.*
+!.env.example
+
+# Local data and logs
+*.log
+.DS_Store
