@@ -59,6 +59,8 @@ export function Layout() {
             <NavLink to="/book" className={navClass}>Book</NavLink>
             <NavLink to="/track" className={navClass}>Track</NavLink>
             <NavLink to="/account" className={navClass}>Account</NavLink>
+            {/* Only shown in a browser tab where the admin has signed in. */}
+            {(() => { try { return !!sessionStorage.getItem('slh-admin-token'); } catch { return false; } })() && <NavLink to="/admin" className={navClass}>Admin</NavLink>}
             <Link to="/bag" className="rounded-sm border border-line bg-surface px-3 py-1.5 text-sm" aria-label={`Bag, ${count} items`}>
               Bag <b className="ml-1 text-accent">{count}</b>
             </Link>
